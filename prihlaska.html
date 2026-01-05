@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Přihláška do klubu</title>
+    <link rel="stylesheet" href="style.css">
+<script>
+    function checkEmails() {
+        const e1 = document.getElementById('email').value;
+        const e2 = document.getElementById('email2').value;
+        document.getElementById('warning').style.display = e1 !== e2 ? 'block' : 'none';
+    }
+    function showRange(val){document.getElementById('rangeVal').textContent = val;}
+</script>
+</head>
+<body>
+    <nav>
+    <a href="index.html">Informace o klubu</a>
+    <a href="prihlaska.html">Přihláška</a>
+</nav>
+<form class="container form" action="https://formsubmit.co/jschiebert@spskt.cz" method="POST" enctype="multipart/form-data">
+<h2>Přihláška</h2>
+<label>Přezdívka* <input type="text" name="prezdivka" required></label>
+<label>Počet ukončených semestrů <input type="number" min="0" name="pocet_semestru"></label>
+<label>Číslo oblíbených dveří <input type="text" name="cislo_dveri" pattern="[A-Z]{2}[0-9]{3}" required title="Formát: 2 velká písmena následovaná 3 číslicemi (např. AB123)"></label>
+<label>Oblíbený typ matice
+<select name="typ_matice">
+<option>symetrická</option><option>diagonální</option><option>náhodná</option>
+</select></label>
+<label>Vztah ke kvadratickým formám
+<div style="display: flex; align-items: center; gap: 10px;">
+    <span>netuším</span>
+    <input type="range" min="0" max="100" name="vztah_ke_kvadratickym_formam" value="50" oninput="showRange(this.value)" style="flex: 1;">
+    <span>učil bych to ostatní</span>
+</div>
+<span id="rangeVal" style="text-align: center; display: block;">50</span>
+</label>
+<label>Důkazy rozlišit
+<select name="dukazy_rozlisit" multiple>
+<option>pozitivně definitní</option><option>semidefinitní</option><option>indefinitní</option><option>záleží na náladě</option>
+</select></label>
+<label>Obrázek z testu <input type="file" accept="image/*" name="obrazek_z_testu"></label>
+<label>Email* <input type="email" id="email" name="email" required oninput="checkEmails()"></label>
+<label>Email2* <input type="email" id="email2" name="email2" required oninput="checkEmails()"></label>
+<p id="warning" style="display:none;color:red;">Emaily se neshodují!</p>
+<button type="submit">Odeslat přihlášku</button>
+<button type="reset">Reset</button>
+</form>
+</body>
+</html>
